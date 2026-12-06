@@ -5,10 +5,11 @@ cannot be printed. This lifts the <style> block and the leaf markup out of the
 built page, lays the leaves out as a plain sequence of pages, and hands the
 result to headless Chrome.
 """
-import re, subprocess, sys, pathlib
+import os, re, subprocess, sys, pathlib
 
 TRIM = {"vol-1": (140, 216), "vol-2": (140, 216)}
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+CHROME = os.environ.get("CHROME_BIN") or \
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
 def build(vol: str) -> pathlib.Path:
@@ -41,7 +42,7 @@ html,body{{margin:0;padding:0;height:auto;background:#fff;overflow:visible}}
     out_html.parent.mkdir(exist_ok=True)
     out_html.write_text(doc, encoding="utf-8")
 
-    pdf = pathlib.Path(f"build/{vol}.pdf")
+    pdf = pathlib.Path(f"docs/{vol}.pdf")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu",
                     "--no-pdf-header-footer", "--virtual-time-budget=8000",
                     f"--print-to-pdf={pdf.resolve()}", out_html.resolve().as_uri()],

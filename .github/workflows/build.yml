@@ -26,6 +26,14 @@ jobs:
         run: pip install --quiet pyyaml fonttools brotli
       - name: build
         run: python3 template/build.py --all
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        continue-on-error: true
+      - name: pdfs
+        continue-on-error: true
+        env:
+          CHROME_BIN: ${{ steps.chrome.outputs.chrome-path }}
+        run: python3 template/print.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
