@@ -1,0 +1,21 @@
+id: drafts
+title: drafts
+volume: drafts
+author: Bradley Royes
+year: 2026
+status: draft
+trim: 140x216
+note: >
+  the ones not settled, or not mine to publish. kept here so they are still
+  readable, still yours.
+
+# the setting the large edition was actually set at (build_book.py GEOM["std"]):
+# margins in mm, type in pt, measure in characters. Remove any line to let the
+# ratio table derive it from the trim instead.
+inner: 23
+outer: 21
+top: 21
+bottom: 25
+body: 10.2
+lead: 16.0
+measure: 62

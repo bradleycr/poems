@@ -1,0 +1,22 @@
+id: vol-2
+title: do i want to be a poet?
+volume: two
+author: Bradley Royes
+year: 2026
+status: draft
+trim: 140x216
+note: >
+  twelve pieces out of the notes archive, 2021 to 2026. the shape is: wonder, then the
+  question of the title, then how it is made, then who taught it (a father, a friend),
+  then what it cost (leaving, remembering), then sometimes.
+
+# the setting the large edition was actually set at (build_book.py GEOM["std"]):
+# margins in mm, type in pt, measure in characters. Remove any line to let the
+# ratio table derive it from the trim instead.
+inner: 23
+outer: 21
+top: 21
+bottom: 25
+body: 10.2
+lead: 16.0
+measure: 62

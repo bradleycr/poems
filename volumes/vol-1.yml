@@ -1,0 +1,21 @@
+id: vol-1
+title: a poetics of sex
+volume: one
+author: Bradley Royes
+year: 2026
+status: published
+trim: 140x216
+note: >
+  twenty-one pieces. set 140 x 216 mm, EB Garamond, poems flush to the head margin,
+  untitled pieces on the optical centre.
+
+# the setting the large edition was actually set at (build_book.py GEOM["std"]):
+# margins in mm, type in pt, measure in characters. Remove any line to let the
+# ratio table derive it from the trim instead.
+inner: 23
+outer: 21
+top: 21
+bottom: 25
+body: 10.2
+lead: 16.0
+measure: 62

@@ -1,0 +1,10 @@
+id: vol-2-fake
+title: test volume, three small poems
+volume: two
+author: test author
+year: 2026
+status: draft
+trim: 140x216
+note: >
+  a fixture, not a book. three made-up pieces that exist only to run the
+  builder end to end on a trim that is not the first book's.
