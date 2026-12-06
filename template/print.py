@@ -43,7 +43,8 @@ html,body{{margin:0;padding:0;height:auto;background:#fff;overflow:visible}}
     out_html.write_text(doc, encoding="utf-8")
 
     pdf = pathlib.Path(f"docs/{vol}.pdf")
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu",
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                    "--disable-dev-shm-usage", "--hide-scrollbars",
                     "--no-pdf-header-footer", "--virtual-time-budget=8000",
                     f"--print-to-pdf={pdf.resolve()}", out_html.resolve().as_uri()],
                    check=True, capture_output=True)
