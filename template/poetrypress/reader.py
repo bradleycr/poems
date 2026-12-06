@@ -184,8 +184,10 @@ CHROME_JS = """
      if(want!==mode())setMode(want);
    },180);});
  var want=location.hash.replace('#','');
- if(want){for(var i=0;i<leaves.length;i++){
-   if(leaves[i].getAttribute('data-piece')===want){jump(i);break;}}}
+ function seek(h){if(!h)return;for(var i=0;i<leaves.length;i++){
+   if(leaves[i].getAttribute('data-piece')===h){jump(i);break;}}}
+ seek(want);
+ window.addEventListener('hashchange',function(){seek(location.hash.replace('#',''));});
 })();
 """
 
