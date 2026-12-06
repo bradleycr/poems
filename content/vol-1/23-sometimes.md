@@ -2,7 +2,6 @@
 title: "Sometimes"
 slug: sometimes
 source: "Transcribed from [[Apple Notes 2026#0049 Poems]]. Written 2026. Text verbatim; line breaks set for reading."
-status: draft
 ---
 
 Sometimes

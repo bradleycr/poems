@@ -2,7 +2,6 @@
 title: "Do I Want to Be a Poet?"
 slug: do-i-want-to-be-a-poet
 source: "Transcribed from [[Apple Notes 2026#0030 Do I want to be a poet?]]. Written 2026-09/10. Text verbatim; line breaks set for reading."
-status: draft
 ---
 
 Do I want to be a poet?

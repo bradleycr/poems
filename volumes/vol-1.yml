@@ -6,8 +6,8 @@ year: 2026
 status: published
 trim: 140x216
 note: >
-  twenty-one pieces. set 140 x 216 mm, EB Garamond, poems flush to the head margin,
-  untitled pieces on the optical centre.
+  twenty-five pieces, 2021 to 2026, the first anthology. set 140 x 216 mm, EB Garamond,
+  poems flush to the head margin, untitled pieces on the optical centre.
 
 # the setting the large edition was actually set at (build_book.py GEOM["std"]):
 # margins in mm, type in pt, measure in characters. Remove any line to let the
