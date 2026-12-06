@@ -7,15 +7,9 @@ status: draft
 ---
 
 The pain
-
 is excruciating
-
 It finally
-
 matches
-
 my heart
-
 So I am
-
 at peace.
