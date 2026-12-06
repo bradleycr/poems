@@ -47,7 +47,8 @@ def rel(path):
 
 def landing(reports, out_path, repo=REPO):
     rows = []
-    for r in sorted(reports, key=lambda x: (x["status"] != "published", x["id"])):
+    for r in sorted(reports, key=lambda x: (x["status"] != "published",
+                                            x["id"] == "drafts", x["id"])):
         status = "" if r["status"] == "published" else \
             '<span class="st">%s</span>' % html.escape(r["status"])
         rows.append(
