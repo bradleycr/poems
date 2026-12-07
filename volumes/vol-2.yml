@@ -19,4 +19,6 @@ top: 21
 bottom: 25
 body: 10.2
 lead: 16.0
+title_gap: 28.8
+stanza_gap: 8.7
 measure: 62
