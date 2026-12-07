@@ -290,6 +290,7 @@ def parse_poem_file(path, warnings=None):
         "lines": [l for st in stanzas for l in st],
         "status": meta.get("status"),
         "source": meta.get("source"),
+        "break_after": meta.get("break_after"),
         "dialect": "frontmatter" if had_fm else "bare",
     }
 

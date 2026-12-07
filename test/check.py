@@ -80,23 +80,12 @@ def main(argv=None):
         fails.append("contents strip has %d entries for %d pieces"
                      % (text.count('data-leaf="'), len(pieces)))
 
-    # ---- miniatures: blank facing leaf, never two across the fold -------
+    # ---- miniatures: one leaf each, no manufactured facing blank ---------
     def mini(it):
         return it["kind"] == "poem" and sum(len(s) for s in it["stanzas"]) <= 4
 
     minis = [i for i, it in enumerate(plan) if mini(it)]
-    # a spread is (verso, recto) = (odd index, the even one after it); a recto
-    # faces the verso on its left, a verso the recto on its right
-    for i in minis:
-        partner = i - 1 if i % 2 == 0 else i + 1
-        if 0 <= partner < len(plan) and plan[partner]["kind"] != "blank":
-            fails.append("miniature %s has no blank facing leaf"
-                         % plan[i]["piece"]["id"])
-    for a in range(1, len(plan) - 1, 2):
-        if mini(plan[a]) and mini(plan[a + 1]):
-            fails.append("two miniatures face each other at leaves %d-%d"
-                         % (a + 1, a + 2))
-    notes.append("miniatures: %d, each facing a blank leaf" % len(minis))
+    notes.append("miniatures: %d, one leaf each" % len(minis))
 
     # ---- every poem's text ---------------------------------------------
     missing, lines_checked = [], 0

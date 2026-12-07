@@ -6,8 +6,8 @@ The rules, unchanged from the printed book:
 * a titled poem hangs from the head margin;
 * an untitled piece sits on the optical centre (a little above the true centre);
 * poems are flush left and ragged right, never justified, never hyphenated;
-* a piece of `miniature_max` lines or fewer is a miniature: it gets a blank
-  facing leaf, and two miniatures never sit next to each other;
+* a piece of `miniature_max` lines or fewer is a miniature: it keeps its own
+  leaf, with nothing facing it but whatever poem comes next;
 * a long poem may run over two leaves, split at a stanza boundary so that the
   two halves are as close in height as the choser can make them — never
   "fill the first leaf and pour the rest over".
@@ -109,45 +109,19 @@ PENCIL = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
 def plan_volume(pieces, geom):
     """Walk the pieces and decide the leaves. Returns (plan, notes).
 
-    A miniature always faces a blank leaf, so two epigrams never square up
-    across the fold; when the run would land a miniature on a recto with a
-    poem already facing it, one blank buys it a spread of its own. A poem over
-    two leaves opens on a verso, so both halves fall in one spread and the
-    continuation never faces a different poem.
+    One poem starts on a new leaf and runs on until it is done; the next poem
+    starts on the next leaf, whichever side that is. No blanks are manufactured
+    to give a poem a spread of its own — the only silent leaves are the verso of
+    the title page and, if the count needs it, the one before the colophon.
     """
     plan = [{"kind": "title"}, {"kind": "blank", "why": "verso of the title page"}]
     notes = []
-    prev_mini = False
 
     for piece in pieces:
         nlines = len(piece["lines"])
-        mini = nlines <= geom.miniature_max
-
-        if mini:
-            leaf = {"kind": "poem", "piece": piece, "part": [1, 1],
-                    "stanzas": piece["stanzas"],
-                    "centre": not piece.get("heading")}
-            plan.append(leaf)
-            i = len(plan) - 1
-            partner = i + 1 if i % 2 else i - 1   # the leaf across the fold
-            if partner < i and plan[partner]["kind"] != "blank":
-                # a poem already faces this one; give the miniature a spread
-                # of its own by opening it on the verso instead
-                plan.pop()
-                plan.append({"kind": "blank",
-                             "why": "verso so a miniature opens its spread"})
-                plan.append(leaf)
-                i += 1
-                partner = i + 1
-            if partner >= len(plan):
-                plan.append({"kind": "blank",
-                             "why": "facing leaf of a miniature"})
-            prev_mini = True
-            continue
 
         split = split_pages(piece, geom)
         if split is None:
-            prev_mini = False
             if block_height(piece, geom) > available_height(geom):
                 lead = fit_lead(piece, geom)
                 if block_height(piece, geom, lead) > available_height(geom) + 0.5:
@@ -163,14 +137,11 @@ def plan_volume(pieces, geom):
                          "centre": not piece.get("heading")})
             continue
 
-        prev_mini = False
         chunks, how = split
         lead = fit_lead({"stanzas": chunks[0],
                          "heading": piece.get("heading")}, geom)
         lead2 = fit_lead({"stanzas": chunks[1], "heading": False}, geom)
         lead = min(lead, lead2)
-        if len(plan) % 2 == 0:
-            plan.append({"kind": "blank", "why": "verso for a poem over two leaves"})
         for k, chunk in enumerate(chunks):
             plan.append({"kind": "poem", "piece": piece, "part": [k + 1, 2],
                          "stanzas": chunk, "centre": False, "lead": lead})
@@ -210,28 +181,6 @@ def leaf_text(item, piece=None):
 def audit(plan, geom, pieces):
     """Post-conditions worth failing a build over."""
     problems = []
-    poems = [i for i, it in enumerate(plan) if it["kind"] == "poem"]
-    for a, b in zip(poems, poems[1:]):
-        A, B = plan[a], plan[b]
-        if A["part"][1] > 1 or B["part"][0] > 1:
-            continue
-        if len(A["piece"]["lines"]) <= geom.miniature_max and \
-                len(B["piece"]["lines"]) <= geom.miniature_max:
-            # two leaves face each other only inside one spread, which pairs
-            # an odd index with the even one after it
-            if a % 2 and b == a + 1:
-                problems.append("miniatures %s and %s face each other"
-                                % (A["piece"]["id"], B["piece"]["id"]))
-    for i, it in enumerate(plan):
-        if it["kind"] == "poem" and it["part"][0] == 1:
-            if len(it["piece"]["lines"]) <= geom.miniature_max:
-                # the facing leaf is across the fold: i+1 for a verso (odd
-                # index), i-1 for a recto, since spreads pair (odd, even)
-                partner = i + 1 if i % 2 else i - 1
-                if not (0 <= partner < len(plan)) or \
-                        plan[partner]["kind"] != "blank":
-                    problems.append("miniature %s has no blank facing leaf"
-                                    % it["piece"]["id"])
     for it in plan:
         if it["kind"] == "poem":
             h = block_height(
