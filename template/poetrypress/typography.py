@@ -266,11 +266,10 @@ def split_pages(piece, geom):
     """
     stanzas = piece["stanzas"]
     avail = available_height(geom)
-    if block_height(piece, geom) <= avail:
-        return None
 
     # a piece may name its own break — `break_after: 11` cuts after the
-    # eleventh stanza — when the balanced cut would land mid-thought
+    # eleventh stanza — both when it is too tall and when it fits but the two
+    # halves are wanted (a poem that runs across a spread)
     forced = piece.get("break_after")
     if isinstance(forced, int) and 0 < forced < len(stanzas):
         first = stanzas[:forced]
@@ -279,6 +278,9 @@ def split_pages(piece, geom):
         h2 = block_height({"heading": False, "stanzas": second}, geom)
         if h1 <= avail and h2 <= avail:
             return [first, second], "stanza %d (set)" % forced
+
+    if block_height(piece, geom) <= avail:
+        return None
 
     best = None
     for cut in range(1, len(stanzas)):

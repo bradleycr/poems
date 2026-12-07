@@ -4,7 +4,9 @@
 The rules, unchanged from the printed book:
 
 * a titled poem hangs from the head margin;
-* an untitled piece sits on the optical centre (a little above the true centre);
+* a short piece with no heading sits on the optical centre, centred both ways,
+  the way an epigraph is; a long one with no heading starts at the head margin
+  like a titled poem, because a ragged block centred on a page reads as error;
 * poems are flush left and ragged right, never justified, never hyphenated;
 * a piece of `miniature_max` lines or fewer is a miniature: it keeps its own
   leaf, with nothing facing it but whatever poem comes next;
@@ -60,6 +62,7 @@ white-space:pre-wrap;tab-size:4;
 overflow-wrap:normal;word-break:normal;
 text-indent:0;padding-left:0}
 .leaf p.stanza + p.stanza{margin-top:calc(var(--stanza-gap)*1cqw);text-indent:0}
+.leaf.centre p{text-align:center;text-align-last:center}
 .leaf .folio{position:absolute;left:0;right:0;
 bottom:calc(var(--folio-baseline)*1cqw);text-align:center;
 font-size:calc(var(--folio)*1cqw);line-height:1;color:var(--ink-faint);
@@ -103,6 +106,12 @@ font-size:calc(var(--folio)*.95*1cqw);line-height:1.62;color:var(--ink-soft)}
 PENCIL = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
           '<path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M14 6l4 4"/></svg>')
 
+#: a piece with no heading that is no longer than this many lines is set on the
+#: optical centre, centred both ways, the way an epigraph is; anything longer
+#: starts at the head margin like a titled poem, because a long ragged block
+#: centred on a page reads as a mistake, not as silence
+CENTRE_MAX_LINES = 8
+
 
 # ------------------------------------------------------------------ planning
 
@@ -134,7 +143,8 @@ def plan_volume(pieces, geom):
                 piece = dict(piece, lead=lead)
             plan.append({"kind": "poem", "piece": piece, "part": [1, 1],
                          "stanzas": piece["stanzas"],
-                         "centre": not piece.get("heading")})
+                         "centre": (not piece.get("heading")
+                                    and nlines <= CENTRE_MAX_LINES)})
             continue
 
         chunks, how = split
@@ -241,8 +251,10 @@ def render_leaf(item, index, geom, manifest, folio, edit_base=None):
     # the first leaf is shown before the reader's script runs, so a reader with
     # no javascript still opens on the title page instead of an empty room
     boot = " on pos-r" if index == 0 else ""
-    attrs = ('class="leaf %s%s" id="leaf-%d" data-folio="%s" data-piece="%s" '
-             'data-part="%d"' % (side, boot, index + 1, folio if folio else "",
+    attrs = ('class="leaf %s%s%s" id="leaf-%d" data-folio="%s" data-piece="%s" '
+             'data-part="%d"' % (side, boot,
+                                 " centre" if item.get("centre") else "",
+                                 index + 1, folio if folio else "",
                                  esc(piece["id"]), part[0]))
     pencil = ""
     if edit_base and part[0] == 1:
