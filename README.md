@@ -70,3 +70,7 @@ even when the body runs lowercase. One stance per poem, never a stance per line 
 range across a book is the variety.
 
 Spelling as he spells it. `meats`, `for ever`, `its a rush.` — not errors, not to be fixed.
+
+## License
+
+The build tooling is MIT-licensed — see [LICENSE](LICENSE). The poems and editions remain © Bradley Royes, all rights reserved — see [POEMS-COPYRIGHT.md](POEMS-COPYRIGHT.md).
